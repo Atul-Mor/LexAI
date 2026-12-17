@@ -18,8 +18,8 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
     menu_items={
-        "Get Help": "https://github.com/yourusername/lexai",
-        "Report a bug": "https://github.com/yourusername/lexai/issues",
+        "Get Help": "https://github.com/Atul-Mor/lexai",
+        "Report a bug": "https://github.com/Atul-Mor/lexai/issues",
         "About": "LexAI — AI-powered legal document analyzer using Groq + RAG",
     },
 )
@@ -332,7 +332,7 @@ st.markdown(
     """
     <div class="lexai-footer">
         ⚖️ LexAI · Built with Streamlit, Groq API & LangChain ·
-        <a href="https://github.com/yourusername/lexai" target="_blank" style="color: #d4a017;">GitHub</a>
+        <a href="https://github.com/Atul-Mor/lexai" target="_blank" style="color: #d4a017;">GitHub</a>
     </div>
     """,
     unsafe_allow_html=True,
