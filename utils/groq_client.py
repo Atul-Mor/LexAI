@@ -4,38 +4,23 @@ from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, SystemMessage
 
 AVAILABLE_MODELS = {
-    "llama-3.3-70b-versatile": "Llama 3.3 70B (Recommended)",
-    "llama-3.1-8b-instant": "Llama 3.1 8B (Fastest)",
-    "mixtral-8x7b-32768": "Mixtral 8x7B (Long Context)",
-    "gemma2-9b-it": "Gemma 2 9B",
+    "openai/gpt-oss-120b": "GPT OSS 120B (Recommended)",
+    "openai/gpt-oss-20b": "GPT OSS 20B (Faster)",
 }
-
 
 def get_groq_client(
     api_key: str,
-    model: str = "llama-3.3-70b-versatile",
+    model: str = "openai/gpt-oss-120b",
     temperature: float = 0.1,
     max_tokens: int = 4096,
 ) -> ChatGroq:
-    """
-    Initialize and return a ChatGroq client.
 
-    Args:
-        api_key: Groq API key.
-        model: Model name to use.
-        temperature: Sampling temperature (0=deterministic, 1=creative).
-        max_tokens: Maximum response tokens.
-
-    Returns:
-        Configured ChatGroq instance.
-    """
     return ChatGroq(
         groq_api_key=api_key,
         model_name=model,
         temperature=temperature,
         max_tokens=max_tokens,
     )
-
 
 def simple_chat(
     client: ChatGroq,
@@ -72,7 +57,11 @@ def validate_api_key(api_key: str) -> bool:
         True if valid, False otherwise.
     """
     try:
-        client = get_groq_client(api_key, model="llama-3.1-8b-instant", max_tokens=5)
+        client = get_groq_client(
+        api_key,
+        model="openai/gpt-oss-20b",
+        max_tokens=5
+        )
         client.invoke([HumanMessage(content="Hi")])
         return True
     except Exception:
