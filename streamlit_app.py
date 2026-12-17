@@ -196,7 +196,7 @@ st.markdown(
         <div>
             <span class="lexai-badge">🚀 Groq API</span>
             <span class="lexai-badge">🔗 LangChain RAG</span>
-            <span class="lexai-badge">🤖 Llama 3.3 70B</span>
+            <span class="lexai-badge">🤖 GPT OSS 120B</span>
             <span class="lexai-badge">⚡ Real-time</span>
         </div>
     </div>
